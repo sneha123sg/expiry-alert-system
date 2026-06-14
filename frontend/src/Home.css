@@ -1,0 +1,154 @@
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  /* background: #f8fafc; */
+  background: linear-gradient(135deg, #e0f2fe, #dbeafe);
+}
+
+.home-container {
+  width: 100%;
+  background: linear-gradient(135deg, #e0f2fe, #dbeafe);
+}
+
+
+.hero {
+  text-align: center;
+  padding: 100px 20px;
+  background: linear-gradient(
+    135deg,
+    #eef4ff,
+    #ffffff
+  );
+  background: linear-gradient(135deg, #e0f2fe, #dbeafe);
+
+}
+
+.hero h1 {
+  font-size: 3.5rem;
+  color: #001f3f;
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+.hero p {
+  max-width: 700px;
+  margin: auto;
+  font-size: 1.2rem;
+  color: #555;
+  line-height: 1.8;
+}
+
+.hero-buttons {
+  margin-top: 35px;
+}
+
+
+
+.primary-btn:hover {
+  background: #003366;
+}
+
+.secondary-btn {
+  background: white;
+  color: #001f3f;
+  border: 2px solid #001f3f;
+  padding: 14px 28px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.secondary-btn:hover {
+  background: #001f3f;
+  color: white;
+}
+
+
+.features-container {
+  max-width: 750px;
+  margin: 80px auto;
+  padding: 20px;
+  margin-top: 0;
+  margin-top: 0;
+}
+
+.section-title {
+  text-align: center;
+  color: #001f3f;
+  font-size: 3rem;
+  font-weight: 700;
+  /* margin-bottom: 40px; */
+  margin: 0;
+}
+
+.feature-card {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  background: white;
+  padding: 25px;
+  margin-bottom: 20px;
+  border-radius: 18px;
+  border: 1px solid #e5e7eb;
+  transition: all 0.3s ease;
+  border: 2px solid #6366f1;
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  border: 2px solid #031221;
+}
+
+.active-card {
+  border: 2px solid #6366f1;
+}
+
+.feature-number {
+  width: 10px;
+  height: 10px;
+  border-radius: 16px;
+  background: linear-gradient(
+    135deg,
+    #001f3f,
+    #06437c
+  );
+
+  color: white;
+  font-size: 10px;
+  font-weight: bold;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.feature-card h4 {
+  margin: 0 0 8px;
+  color: #001f3f;
+  font-size: 1.2rem;
+}
+
+.feature-card p {
+  margin: 0;
+  color: #666;
+  line-height: 1.6;
+}
+
+.primary-btn {
+  background: #08427b;
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-right: 15px;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.primary-btn a {
+  color: white;
+  text-decoration: none;
+}
