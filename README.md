@@ -79,6 +79,9 @@ Create a `.env` file inside the backend folder.
 RESEND_API_KEY=YOUR_API_KEY
 ```
 
+for passwords icon next to it - 
+npm install react-icons
+
 ## Future Enhancements
 
 * Email Reminders
@@ -90,8 +93,3 @@ RESEND_API_KEY=YOUR_API_KEY
 ## Team
 
 Developed as part of a Hackathon Project.
-
-## GitHub Repository
-
-https://github.com/Tanujadhav-710/expiry-alert
-

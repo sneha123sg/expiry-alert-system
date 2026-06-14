@@ -7,14 +7,24 @@
 
 .login-container {
   height: 100vh;
+  width: 600px;
   display: flex;
   justify-content: center;
   align-items: center;
-  background: linear-gradient(
+  /* background: linear-gradient(
     135deg,
     #667eea 0%,
     #764ba2 100%
+  ); */
+  background: linear-gradient(
+    135deg,
+    #001f3f,
+    #06437c
   );
+  margin: auto;
+  margin-top: 65px;
+  margin-bottom: 65px;
+  border-radius: 15px ;
 }
 
 .login-card {
@@ -75,4 +85,47 @@
 
 .login-btn:active {
   transform: translateY(0);
+}
+
+/* Password Field Wrapper */
+.password-container {
+  position: relative;
+  width: 100%;
+  margin-bottom: 18px;
+}
+
+/* Remove extra margin from password input */
+.password-field {
+  margin-bottom: 0;
+  padding-right: 50px;
+}
+
+/* Eye Button */
+.eye-btn {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  transform: translateY(-50%);
+
+  background: transparent;
+  border: none;
+  outline: none;
+
+  cursor: pointer;
+  color: #667eea;
+  font-size: 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: color 0.3s ease;
+}
+
+.eye-btn:hover {
+  color: #5563d8;
+}
+
+.eye-btn:active {
+  transform: translateY(-50%) scale(0.95);
 }
