@@ -16,10 +16,8 @@ function Features() {
 
       <div className="feature-section">
         <div className="feature-number">01</div>
-
         <div className="feature-content">
           <h2>Comprehensive Product Management</h2>
-
           <p>
             Add and organize medicines, groceries, cosmetics,
             and other products in a centralized system.
@@ -30,10 +28,8 @@ function Features() {
 
       <div className="feature-section reverse">
         <div className="feature-number">02</div>
-
         <div className="feature-content">
           <h2>Real-Time Expiry Monitoring</h2>
-
           <p>
             Track the remaining validity period of products
             and identify items approaching expiration before
@@ -44,10 +40,8 @@ function Features() {
 
       <div className="feature-section">
         <div className="feature-number">03</div>
-
         <div className="feature-content">
           <h2>Smart Search & Filtering</h2>
-
           <p>
             Instantly locate products using advanced search
             functionality and category-based filtering.
@@ -57,17 +51,15 @@ function Features() {
 
       <div className="feature-section reverse">
         <div className="feature-number">04</div>
-
         <div className="feature-content">
           <h2>Insightful Dashboard Analytics</h2>
-
           <p>
             Gain a clear overview of safe, expiring, and expired
             products through an intuitive dashboard interface.
           </p>
         </div>
       </div>
-
+      
     </div>
   );
 }

@@ -28,8 +28,7 @@ function Home() {
       <section className="hero">
         <h1>Never Miss an Expiry Date Again</h1>
         <p>
-          Keep track of medicines, groceries, and cosmetics with smart expiry
-          monitoring and timely reminders.
+          Keep track of medicines, groceries, and cosmetics with smart expiry monitoring and timely reminders.
         </p>
 
         <div className="hero-buttons">

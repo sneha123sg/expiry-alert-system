@@ -72,9 +72,7 @@ npm start
 ```
 
 ## Environment Variables
-
 Create a `.env` file inside the backend folder.
-
 ```env
 RESEND_API_KEY=YOUR_API_KEY
 ```
@@ -91,5 +89,4 @@ npm install react-icons
 * AI Suggestions
 
 ## Team
-
 Developed as part of a Hackathon Project.
