@@ -20,15 +20,21 @@ router.post("/login", async (req, res) => {
     });
 
     if (user) {
-    res.json({
-  message: "Login Success",
-  name: user.name,
-  email: user.email,
-});  
-      res.json({ message: "Invalid Credentials" });
+      return res.json({
+        message: "Login Success",
+        name: user.name,
+        email: user.email,
+      });
     }
+
+    return res.status(401).json({
+      message: "Invalid Credentials",
+    });
+
   } catch (error) {
-    res.status(500).json(error);
+    res.status(500).json({
+      message: error.message,
+    });
   }
 });
 

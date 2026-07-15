@@ -7,34 +7,43 @@ function Dashboard() {
   const [expiryDate, setExpiryDate] = useState("");
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("All");
+  // Stores every item fetched from MongoDB
   const [items, setItems] = useState([]);
+  const [editingId, setEditingId] = useState(null);
+  const [reminderDateTime, setReminderDateTime] = useState("");
+
   const fetchItems = async () => {
     try {
       const response = await axios.get("http://localhost:5000/api/items");
+
+      console.log("Fetched Items:", response.data);
 
       setItems(response.data);
     } catch (error) {
       console.log(error);
     }
   };
+
   const addItem = async () => {
     console.log("clicked");
-    if (!itemName || !expiryDate) {
+    if (!itemName || !expiryDate || !category) {
       alert("Please fill all fields");
       return;
     }
 
     try {
       console.log("clicked2");
-
       await axios.post("http://localhost:5000/api/items", {
         itemName,
         category,
         expiryDate,
+        reminderDateTime,
       });
 
-      fetchItems();
+      // After inserting, calls GET request again to refresh the table.Without this, new item wouldn't appear until page refresh.
+      await fetchItems();
 
+      // Clears item name textbox to add next new item
       setItemName("");
       setCategory("Medicine");
       setExpiryDate("");
@@ -46,21 +55,97 @@ function Dashboard() {
     }
   };
 
-  const deleteItem = (index) => {
-    const updatedItems = items.filter((_, i) => i !== index);
-    setItems(updatedItems);
+  const deleteItem = async (id, itemName) => {
+    const confirmDelete = window.confirm(
+      `Are you sure you want to delete "${itemName}"?`,
+    );
+
+    if (!confirmDelete) {
+      return; // User clicked "No" (Cancel)
+    }
+
+    try {
+      await axios.delete(`http://localhost:5000/api/items/${id}`);
+      // Fetch updated list from database
+      await fetchItems();
+      alert("Item deleted successfully");
+    } catch (error) {
+      console.error(error);
+      alert("Error deleting item");
+    }
   };
 
+  const updateItem = async () => {
+    console.log("Editing ID:", editingId);
+    console.log({
+      itemName,
+      category,
+      expiryDate,
+      reminderDateTime,
+    });
+
+    try {
+      const response = await axios.put(
+        `http://localhost:5000/api/items/${editingId}`,
+        {
+          itemName,
+          category,
+          expiryDate,
+          reminderDateTime,
+        },
+      );
+
+      console.log(response.data);
+
+      await fetchItems();
+
+      setEditingId(null);
+      setItemName("");
+      setCategory("Medicine");
+      setExpiryDate("");
+      setReminderDateTime("");
+
+      alert("Updated Successfully");
+    } catch (err) {
+      console.log(err.response?.data || err);
+    }
+  };
+
+  // Runs only once because dependency array is empty.
   useEffect(() => {
     fetchItems();
   }, []);
 
+  useEffect(() => {
+    const interval = setInterval(() => {
+      items.forEach((item) => {
+        if (!item.reminderDateTime) return;
+        const now = new Date();
+        const reminder = new Date(item.reminderDateTime);
+        if (now >= reminder && !localStorage.getItem(item._id)) {
+          alert(
+            `🔔 Reminder!\n\n${item.itemName} expires on ${item.expiryDate}`,
+          );
+          localStorage.setItem(item._id, "shown");
+        }
+      });
+    }, 60000);
+    return () => clearInterval(interval);
+  }, [items]);
+
   const calculateDaysLeft = (expiryDate) => {
     const today = new Date();
     const expiry = new Date(expiryDate);
-
+    // expiry - today gives milliseconds.
+    // Then divide by 1000 (milliseconds → seconds)
+    // 60 (seconds → minutes)
+    // 60 (minutes → hours)
+    // 24 (hours → days)
+    // Finally Math.ceil() rounds upward.
+    // Example -> 6.2 days becomes 7
     return Math.ceil((expiry - today) / (1000 * 60 * 60 * 24));
   };
+
   const totalItems = items.length;
 
   const safeItems = items.filter(
@@ -75,10 +160,16 @@ function Dashboard() {
   const expiredItems = items.filter(
     (item) => calculateDaysLeft(item.expiryDate) < 0,
   ).length;
+
   return (
     <div className="container mt-4">
-      <h1 className="text-center mb-4">Expiry Alert Dashboard</h1>
-
+      <h1
+        className="text-center mb-4"
+        style={{ color: "#001f3f", fontWeight: "750px", fontSize: "2.85rem" }}
+      >
+        Expiry Alert Dashboard
+      </h1>
+      <br />
       <div className="row mb-4">
         <div className="col">
           <div className="card p-3 ">
@@ -108,53 +199,61 @@ function Dashboard() {
           </div>
         </div>
       </div>
+      <br />
       <hr />
-
-      <h3>Add New Item</h3>
+      <br />
+      <h2 style={{ textAlign: "center", fontSize: "2rem", color: "#001f3f" }}>
+        Add New Items...
+      </h2>
+      <br />
+      <h4>Product Name</h4>
       <input
         className="form-control"
         type="text"
         placeholder="Item Name"
         value={itemName}
         onChange={(e) => setItemName(e.target.value)}
+        required="true"
       />
-
-      <br />
-      <br />
-
-      <br />
-      <br />
-
+      <br /> <br />
+      <h4>Category 📦</h4>
       <select
         className="form-select"
         value={category}
         onChange={(e) => setCategory(e.target.value)}
+        required="true"
       >
-        <option>Medicine</option>
-        <option>Grocery</option>
-        <option>Cosmetic</option>
+        <option value="Medicine">💊 Medicine</option>
+        <option value="Grocery">🛒 Grocery</option>
+        <option value="Cosmetic">💄 Cosmetic</option>
       </select>
-
-      <br />
-      <br />
-
+      <br /> <br />
+      <h4>Set Expiry Date</h4>
       <input
         className="form-control"
         type="date"
         value={expiryDate}
         onChange={(e) => setExpiryDate(e.target.value)}
       />
-      <br />
-      <br />
-
-      <button className="btn btn-primary" onClick={addItem}>
-        Add Item
+      <br /> <br />
+      <h4>Reminder Date & Time ⏰</h4>
+      <input
+        className="form-control"
+        type="datetime-local"
+        value={reminderDateTime}
+        onChange={(e) => setReminderDateTime(e.target.value)}
+      />
+      <br /> <br />
+      <button
+        className="btn btn-primary"
+        onClick={editingId ? updateItem : addItem}
+      >
+        {editingId ? "Update Item" : "Add Item"}
       </button>
-
+      <br /> <br />
       <hr />
-
+      <br />
       <h3>Search Items</h3>
-
       <input
         className="form-control"
         type="text"
@@ -162,11 +261,9 @@ function Dashboard() {
         value={search}
         onChange={(e) => setSearch(e.target.value)}
       />
-
       <br />
       <br />
-
-      <h3>Filter Category</h3>
+      <h3>Filter by Category</h3>
       <select
         className="form-select"
         value={filter}
@@ -177,9 +274,9 @@ function Dashboard() {
         <option>Grocery</option>
         <option>Cosmetic</option>
       </select>
-
+      <br />
       <hr />
-
+      <br />
       <table className="table table-striped table-bordered">
         <thead>
           <tr>
@@ -187,6 +284,7 @@ function Dashboard() {
             <th>Category</th>
             <th>Expiry Date</th>
             <th>Days Left</th>
+            <th>Alarm</th>
             <th>Status</th>
             <th>Action</th>
           </tr>
@@ -201,11 +299,16 @@ function Dashboard() {
               filter === "All" ? true : item.category === filter,
             )
             .map((item, index) => (
-              <tr key={index}>
+              <tr key={item._id}>
                 <td>{item.itemName}</td>
                 <td>{item.category}</td>
-                <td>{item.expiryDate}</td>
+                <td>{new Date(item.expiryDate).toLocaleDateString()}</td>
                 <td>{calculateDaysLeft(item.expiryDate)}</td>
+                <td>
+                  {item.reminderDateTime
+                    ? new Date(item.reminderDateTime).toLocaleString()
+                    : "-"}
+                </td>
                 <td>
                   {calculateDaysLeft(item.expiryDate) < 0
                     ? "Expired"
@@ -215,12 +318,37 @@ function Dashboard() {
                 </td>
 
                 <td>
-                  <button
-                    className="btn btn-danger btn-sm"
-                    onClick={() => deleteItem(index)}
-                  >
-                    Delete
-                  </button>
+                  <div style={{ display: "flex", gap: "10px" }}>
+                    <button
+                      className="btn btn-danger btn-sm"
+                      // Every document in MongoDB has a unique _id
+                      // The backend deletes the document using this _id, not its position in the table.
+                      onClick={() => deleteItem(item._id, item.itemName)}
+                    >
+                      Delete
+                    </button>
+
+                    <button
+                      className="btn btn-warning btn-sm"
+                      onClick={() => {
+                        setEditingId(item._id);
+                        setItemName(item.itemName);
+                        setCategory(item.category);
+                        setExpiryDate(
+                          new Date(item.expiryDate).toISOString().split("T")[0],
+                        );
+                        setReminderDateTime(
+                          item.reminderDateTime
+                            ? new Date(item.reminderDateTime)
+                                .toISOString()
+                                .slice(0, 16)
+                            : "",
+                        );
+                      }}
+                    >
+                      Edit
+                    </button>
+                  </div>
                 </td>
               </tr>
             ))}
