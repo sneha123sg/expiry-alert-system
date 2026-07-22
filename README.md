@@ -3,7 +3,7 @@
 ## Installation
 ### Clone Repository
 ```bash
-git clone 
+git clone https://github.com/sneha123sg/expiry-alert-system.git
 ```
 
 ### Backend Setup
