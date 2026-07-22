@@ -1,4 +1,5 @@
 import React from "react";
+import 
 
 function Settings(){
     return (
@@ -10,3 +11,5 @@ function Settings(){
 
     );
 }
+
+export default Settings;

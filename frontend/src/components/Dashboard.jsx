@@ -76,38 +76,33 @@ function Dashboard() {
   };
 
   const updateItem = async () => {
-    console.log("Editing ID:", editingId);
-    console.log({
-      itemName,
-      category,
-      expiryDate,
-      reminderDateTime,
-    });
+    if (!itemName || !category || !expiryDate) {
+      alert("Please fill all fields");
+      return;
+    }
 
     try {
-      const response = await axios.put(
-        `http://localhost:5000/api/items/${editingId}`,
-        {
-          itemName,
-          category,
-          expiryDate,
-          reminderDateTime,
-        },
-      );
+      await axios.put(`http://localhost:5000/api/items/${editingId}`, {
+        itemName,
+        category,
+        expiryDate,
+        reminderDateTime,
+      });
 
-      console.log(response.data);
+      alert("Item Updated Successfully");
 
+      // Refresh table
       await fetchItems();
 
+      // Reset form
       setEditingId(null);
       setItemName("");
       setCategory("Medicine");
       setExpiryDate("");
       setReminderDateTime("");
-
-      alert("Updated Successfully");
-    } catch (err) {
-      console.log(err.response?.data || err);
+    } catch (error) {
+      console.error(error);
+      alert(error.response?.data?.error || "Error updating item");
     }
   };
 
@@ -334,14 +329,10 @@ function Dashboard() {
                         setEditingId(item._id);
                         setItemName(item.itemName);
                         setCategory(item.category);
-                        setExpiryDate(
-                          new Date(item.expiryDate).toISOString().split("T")[0],
-                        );
+                        setExpiryDate(item.expiryDate.split("T")[0]);
                         setReminderDateTime(
                           item.reminderDateTime
-                            ? new Date(item.reminderDateTime)
-                                .toISOString()
-                                .slice(0, 16)
+                            ? item.reminderDateTime.slice(0, 16)
                             : "",
                         );
                       }}
