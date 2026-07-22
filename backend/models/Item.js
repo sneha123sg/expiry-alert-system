@@ -5,20 +5,27 @@ const itemSchema = new mongoose.Schema({
     type: String,
     required: true,
   },
+
   category: {
     type: String,
     required: true,
   },
+
   expiryDate: {
     type: Date,
     required: true,
   },
+
   reminderDateTime: {
     type: Date,
+    required:true,
   },
+
   email: {
     type: String,
+    required:true,
   },
+
   notified: {
     type: Boolean,
     default: false,

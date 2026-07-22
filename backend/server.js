@@ -1,6 +1,6 @@
+const dotenv = require('dotenv').config();
 const express = require("express");
 
-const dotenv = require('dotenv').config();
 const cron = require("node-cron");
 
 const port = 5000;
@@ -15,6 +15,8 @@ const userRoutes = require("./routes/userRoutes");
 
 
 const resend = new Resend(process.env.RESEND_API_KEY);
+
+require("./jobs/reminderJob");
 
 const app = express();
 app.use(express.json());

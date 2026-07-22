@@ -11,6 +11,7 @@ function Dashboard() {
   const [items, setItems] = useState([]);
   const [editingId, setEditingId] = useState(null);
   const [reminderDateTime, setReminderDateTime] = useState("");
+  const [email,setEmail]=useState("");
 
   const fetchItems = async () => {
     try {
@@ -38,6 +39,7 @@ function Dashboard() {
         category,
         expiryDate,
         reminderDateTime,
+        email,
       });
 
       // After inserting, calls GET request again to refresh the table.Without this, new item wouldn't appear until page refresh.
@@ -76,7 +78,8 @@ function Dashboard() {
   };
 
   const updateItem = async () => {
-    if (!itemName || !category || !expiryDate) {
+    if (!itemName || !category || !expiryDate || !reminderDateTime ||
+        !email) {
       alert("Please fill all fields");
       return;
     }
@@ -86,7 +89,7 @@ function Dashboard() {
         itemName,
         category,
         expiryDate,
-        reminderDateTime,
+        email,
       });
 
       alert("Item Updated Successfully");
@@ -100,6 +103,7 @@ function Dashboard() {
       setCategory("Medicine");
       setExpiryDate("");
       setReminderDateTime("");
+      setEmail("");
     } catch (error) {
       console.error(error);
       alert(error.response?.data?.error || "Error updating item");
@@ -201,6 +205,7 @@ function Dashboard() {
         Add New Items...
       </h2>
       <br />
+
       <h4>Product Name</h4>
       <input
         className="form-control"
@@ -211,6 +216,7 @@ function Dashboard() {
         required="true"
       />
       <br /> <br />
+
       <h4>Category 📦</h4>
       <select
         className="form-select"
@@ -223,6 +229,7 @@ function Dashboard() {
         <option value="Cosmetic">💄 Cosmetic</option>
       </select>
       <br /> <br />
+
       <h4>Set Expiry Date</h4>
       <input
         className="form-control"
@@ -239,6 +246,17 @@ function Dashboard() {
         onChange={(e) => setReminderDateTime(e.target.value)}
       />
       <br /> <br />
+
+      <h4>Email</h4>
+      <input
+        type="email"
+        placeholder="Enter Email"
+        value={email}
+        onChange={(e)=>setEmail(e.target.value)}
+        className="form-control"
+      />
+      <br/> <br/>
+
       <button
         className="btn btn-primary"
         onClick={editingId ? updateItem : addItem}
@@ -246,8 +264,10 @@ function Dashboard() {
         {editingId ? "Update Item" : "Add Item"}
       </button>
       <br /> <br />
+
       <hr />
       <br />
+
       <h3>Search Items</h3>
       <input
         className="form-control"
@@ -258,6 +278,7 @@ function Dashboard() {
       />
       <br />
       <br />
+      
       <h3>Filter by Category</h3>
       <select
         className="form-select"
@@ -277,6 +298,7 @@ function Dashboard() {
           <tr>
             <th>Item</th>
             <th>Category</th>
+            <th>gmail</th>
             <th>Expiry Date</th>
             <th>Days Left</th>
             <th>Alarm</th>
@@ -297,12 +319,15 @@ function Dashboard() {
               <tr key={item._id}>
                 <td>{item.itemName}</td>
                 <td>{item.category}</td>
+                <td>{item.email}</td>
                 <td>{new Date(item.expiryDate).toLocaleDateString()}</td>
                 <td>{calculateDaysLeft(item.expiryDate)}</td>
                 <td>
-                  {item.reminderDateTime
-                    ? new Date(item.reminderDateTime).toLocaleString()
-                    : "-"}
+                    {item.notified
+                      ? "Alarm Notified"
+                      : new Date(item.reminderDateTime).toLocaleString("en-US", {
+                          hour12: true,
+                        })}
                 </td>
                 <td>
                   {calculateDaysLeft(item.expiryDate) < 0
@@ -330,11 +355,8 @@ function Dashboard() {
                         setItemName(item.itemName);
                         setCategory(item.category);
                         setExpiryDate(item.expiryDate.split("T")[0]);
-                        setReminderDateTime(
-                          item.reminderDateTime
-                            ? item.reminderDateTime.slice(0, 16)
-                            : "",
-                        );
+                        setReminderDateTime("");
+                        setEmail(item.email);
                       }}
                     >
                       Edit
