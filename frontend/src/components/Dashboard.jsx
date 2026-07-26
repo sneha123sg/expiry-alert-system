@@ -49,6 +49,8 @@ function Dashboard() {
       setItemName("");
       setCategory("Medicine");
       setExpiryDate("");
+      setReminderDateTime("");
+      setEmail("");
 
       alert("Item Added Successfully");
     } catch (error) {
@@ -89,6 +91,7 @@ function Dashboard() {
         itemName,
         category,
         expiryDate,
+        reminderDateTime,
         email,
       });
 

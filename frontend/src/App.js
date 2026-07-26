@@ -9,6 +9,7 @@ import Login from "./components/Login";
 import Signup from "./components/Register";
 import Footer from "./components/Footer";
 import Dashboard from "./components/Dashboard";
+import Settings from "./components/Settings";
 
 import { useLocation } from "react-router-dom";
 
@@ -16,7 +17,9 @@ function App() {
   // const isLoggedIn = localStorage.getItem("token");
 
   const location = useLocation();
-  const hideFooter = location.pathname === "/dashboard";
+  const hideFooter =
+  location.pathname === "/dashboard" ||
+  location.pathname === "/settings";
 
   return (
     <>
@@ -30,15 +33,17 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
         <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/settings" element={<Settings />} />
       </Routes>
+      
       <br/>
       <br/>
 
       {/* <Footer/> */}
+      {!hideFooter && <Footer />}
 
       {/* {!isLoggedIn && <Footer />} */}
-
-      {!hideFooter && <Footer />}
+      
     </>
   );
 }

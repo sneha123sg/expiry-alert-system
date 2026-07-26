@@ -19,8 +19,11 @@ function Login() {
       );
 
       if (response.data.message === "Login Success") {
-        localStorage.setItem("userName", response.data.name);
-        localStorage.setItem("userEmail", response.data.email);
+        localStorage.setItem("token", response.data.token);
+        localStorage.setItem(
+            "user",
+            JSON.stringify(response.data.user)
+        );
         localStorage.setItem("isLoggedIn", "true");
 
         alert("Going to dashboard");
@@ -29,8 +32,12 @@ function Login() {
         alert("Invalid Credentials");
       }
     } catch (error) {
+      // console.log(error);
+      // alert("Login Failed");
       console.log(error);
-      alert("Login Failed");
+      console.log(error.response);
+      console.log(error.response.data);
+      alert(error.response?.data?.message);
     }
   };
 

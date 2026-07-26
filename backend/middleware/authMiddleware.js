@@ -1,47 +1,29 @@
 const jwt = require("jsonwebtoken");
 
 const authMiddleware = (req, res, next) => {
+  const authHeader = req.header("Authorization");
 
-    const authHeader = req.header("Authorization");
+  if (!authHeader) {
+    return res.status(401).json({
+      message: "Access Denied",
+    });
+  }
 
-    if (!authHeader) {
+  const token = authHeader.replace("Bearer ", "");
 
-        return res.status(401).json({
-
-            message: "Access Denied"
-
-        });
-
-    }
-
-    const token = authHeader.replace("Bearer ", "");
-
-    try {
-
-        const verified = jwt.verify(
-
-            token,
-
-            process.env.JWT_SECRET
-
-        );
-
-        req.user = verified;
-
-        next();
-
-    }
-
-    catch (err) {
-
-        res.status(401).json({
-
-            message: "Invalid Token"
-
-        });
-
-    }
-
+  try {
+    const verified = jwt.verify(
+      token,
+      process.env.JWT_SECRET,
+    );
+    
+    req.user = verified;
+    next();
+  } catch (err) {
+    res.status(401).json({
+      message: "Invalid Token",
+    });
+  }
 };
 
 module.exports = authMiddleware;

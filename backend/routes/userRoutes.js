@@ -6,9 +6,7 @@ const jwt = require("jsonwebtoken");
 const User = require("../models/User");
 const authMiddleware = require("../middleware/authMiddleware");
 
-// =========================
-// Register
-// =========================
+// register
 router.post("/register", async (req, res) => {
   try {
     const { name, email, password } = req.body;
@@ -24,9 +22,7 @@ router.post("/register", async (req, res) => {
 
     // Hash password
     const salt = await bcrypt.genSalt(10);
-
     const hashedPassword = await bcrypt.hash(password, salt);
-
     const user = new User({
       name,
       email,
@@ -45,13 +41,10 @@ router.post("/register", async (req, res) => {
   }
 });
 
-// =========================
-// Login
-// =========================
+// login
 router.post("/login", async (req, res) => {
   try {
     const { email, password } = req.body;
-
     const user = await User.findOne({ email });
 
     if (!user) {
@@ -60,11 +53,7 @@ router.post("/login", async (req, res) => {
       });
     }
 
-    const isMatch = await bcrypt.compare(
-      password,
-
-      user.password,
-    );
+    const isMatch = await bcrypt.compare(password, user.password);
 
     if (!isMatch) {
       return res.status(401).json({
@@ -76,9 +65,7 @@ router.post("/login", async (req, res) => {
       {
         id: user._id,
       },
-
       process.env.JWT_SECRET,
-
       {
         expiresIn: "7d",
       },
@@ -86,14 +73,10 @@ router.post("/login", async (req, res) => {
 
     res.json({
       message: "Login Success",
-
       token,
-
       user: {
         id: user._id,
-
         name: user.name,
-
         email: user.email,
       },
     });
@@ -104,13 +87,11 @@ router.post("/login", async (req, res) => {
   }
 });
 
-// =========================
+
 // Get Logged-in User
-// =========================
 router.get("/profile", authMiddleware, async (req, res) => {
   try {
     const user = await User.findById(req.user.id)
-
       .select("-password");
 
     res.json(user);
@@ -121,19 +102,14 @@ router.get("/profile", authMiddleware, async (req, res) => {
   }
 });
 
-// =========================
+
 // Update Name
-// =========================
 router.put("/profile", authMiddleware, async (req, res) => {
   try {
     const { name } = req.body;
-
     const user = await User.findById(req.user.id);
-
     user.name = name;
-
     await user.save();
-
     res.json({
       message: "Profile Updated",
     });
@@ -144,22 +120,18 @@ router.put("/profile", authMiddleware, async (req, res) => {
   }
 });
 
-// =========================
+
 // Change Password
-// =========================
 router.put("/change-password", authMiddleware, async (req, res) => {
   try {
     const {
       oldPassword,
-
       newPassword,
     } = req.body;
 
     const user = await User.findById(req.user.id);
-
     const isMatch = await bcrypt.compare(
       oldPassword,
-
       user.password,
     );
 
@@ -170,10 +142,8 @@ router.put("/change-password", authMiddleware, async (req, res) => {
     }
 
     const salt = await bcrypt.genSalt(10);
-
     user.password = await bcrypt.hash(
       newPassword,
-
       salt,
     );
 

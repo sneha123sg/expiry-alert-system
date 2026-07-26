@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { ImUser } from "react-icons/im";
+import { FaUserEdit, FaLock } from "react-icons/fa";
+import "./Settings.css";
 
 function Settings() {
   const [email, setEmail] = useState("");
@@ -16,7 +18,7 @@ function Settings() {
     try {
       const token = localStorage.getItem("token");
 
-      const res = await axios.get("http://localhost:5000/api/auth/profile", {
+      const res = await axios.get("http://localhost:5000/api/users/profile", {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -34,18 +36,25 @@ function Settings() {
       const token = localStorage.getItem("token");
 
       await axios.put(
-        "http://localhost:5000/api/auth/profile",
+        "http://localhost:5000/api/users/profile",
         { name },
         {
           headers: {
             Authorization: `Bearer ${token}`,
           },
-        }
+        },
       );
+      const user = JSON.parse(localStorage.getItem("user"));
 
+      user.name = name;
+
+      localStorage.setItem("user", JSON.stringify(user));
+
+      // Tell Navbar that username changed
+      window.dispatchEvent(new Event("userUpdated"));
       alert("Profile updated successfully");
     } catch (err) {
-      alert(err.response?.data?.message || "Error");
+      alert(err.response?.data?.message || "Error updating profile");
     }
   };
 
@@ -54,7 +63,7 @@ function Settings() {
       const token = localStorage.getItem("token");
 
       await axios.put(
-        "http://localhost:5000/api/auth/change-password",
+        "http://localhost:5000/api/users/change-password",
         {
           oldPassword,
           newPassword,
@@ -63,7 +72,7 @@ function Settings() {
           headers: {
             Authorization: `Bearer ${token}`,
           },
-        }
+        },
       );
 
       alert("Password changed successfully");
@@ -71,63 +80,85 @@ function Settings() {
       setOldPassword("");
       setNewPassword("");
     } catch (err) {
-      alert(err.response?.data?.message || "Error");
+      alert(err.response?.data?.message || "Error changing password");
     }
   };
 
   return (
-    <div className="content">
-      <h3>Settings</h3>
-      <p>Manage your account settings and preferences</p>
+    <div className="settings-page">
+      <div className="settings-card">
+        <div className="profile-section">
+          <div className="profile-avatar">
+            <ImUser />
+          </div>
 
-      <label>
-        <ImUser /> Email Address
-      </label>
+          <h2>Account Settings</h2>
+          <p>Manage your account information securely.</p>
+        </div>
 
-      <input type="email" value={email} readOnly />
+        {/* Email */}
 
-      <small>Email cannot be changed</small>
+        <div className="input-group">
+          <label>Email Address</label>
 
-      <br />
-      <br />
+          <input
+            className="settings-input disabled-input"
+            type="email"
+            value={email}
+            disabled
+          />
 
-      <label>
-        <ImUser /> Full Name
-      </label>
+          <small>Email address cannot be changed.</small>
+        </div>
 
-      <input
-        type="text"
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-      />
+        {/* Name */}
 
-      <button onClick={updateProfile}>Update Name</button>
+        <div className="input-group">
+          <label>Full Name</label>
 
-      <br />
-      <br />
+          <input
+            className="settings-input"
+            type="text"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+          />
 
-      <label>Password</label>
+          <button className="settings-btn" onClick={updateProfile}>
+            <FaUserEdit /> Update Name
+          </button>
+        </div>
 
-      <input
-        type="password"
-        placeholder="Enter old password"
-        value={oldPassword}
-        onChange={(e) => setOldPassword(e.target.value)}
-      />
+        <hr />
 
-      <br />
-      <br />
+        <div className="password-section">
+          <h3>
+            <FaLock /> Change Password
+          </h3>
 
-      <input
-        type="password"
-        placeholder="Enter new password"
-        value={newPassword}
-        onChange={(e) => setNewPassword(e.target.value)}
-      />
+          <input
+            className="settings-input"
+            type="password"
+            placeholder="Current Password"
+            value={oldPassword}
+            onChange={(e) => setOldPassword(e.target.value)}
+          />
 
-      <button onClick={changePassword}>
-        Change Password
-      </button>
+          <input
+            className="settings-input"
+            type="password"
+            placeholder="New Password"
+            value={newPassword}
+            onChange={(e) => setNewPassword(e.target.value)}
+          />
+
+          <button
+            className="settings-btn password-btn"
+            onClick={changePassword}
+          >
+            Change Password
+          </button>
+        </div>
+      </div>
     </div>
   );
 }
