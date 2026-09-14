@@ -9,8 +9,7 @@ function About() {
 
         <div className="about-intro-div">
           <p className="about-intro">
-            Expiry Alert is a smart product management platform designed to help
-            users track expiry dates and avoid unnecessary waste.
+            Expiry Alert is a smart product management platform designed to help users track expiry dates and avoid unnecessary waste.
           </p>
         </div>
 

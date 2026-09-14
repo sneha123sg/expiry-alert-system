@@ -30,11 +30,11 @@ function Contact() {
               <p>Bangalore, Karnataka, India</p>
             </div>
 
-            <div className="info-item">
+            {/* <div className="info-item">
               <h4>Working Hours</h4>
               <p>Monday - Saturday</p>
               <p>9:00 AM - 6:00 PM</p>
-            </div>
+            </div> */}
           </div>
 
           <form className="contact-form">
@@ -56,7 +56,7 @@ function Contact() {
             <div className="input-group">
               <label>Message</label>
               <textarea
-                rows="6"
+                rows="4"
                 placeholder="Write your message here"
               ></textarea>
             </div>
