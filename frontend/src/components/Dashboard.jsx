@@ -11,14 +11,17 @@ function Dashboard() {
   const [items, setItems] = useState([]);
   const [editingId, setEditingId] = useState(null);
   const [reminderDateTime, setReminderDateTime] = useState("");
-  const [email,setEmail]=useState("");
+  const [email, setEmail] = useState("");
 
   const fetchItems = async () => {
     try {
-      const response = await axios.get("http://localhost:5000/api/items");
-
+      const token = localStorage.getItem("token");
+      const response = await axios.get("http://localhost:5000/api/items", {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
       console.log("Fetched Items:", response.data);
-
       setItems(response.data);
     } catch (error) {
       console.log(error);
@@ -33,14 +36,22 @@ function Dashboard() {
     }
 
     try {
+      const token = localStorage.getItem("token");
       console.log("clicked2");
-      await axios.post("http://localhost:5000/api/items", {
-        itemName,
-        category,
-        expiryDate,
-        reminderDateTime,
-        email,
-      });
+      await axios.post("http://localhost:5000/api/items", 
+        {
+          itemName,
+          category,
+          expiryDate,
+          reminderDateTime,
+          email,
+        }, 
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
 
       // After inserting, calls GET request again to refresh the table.Without this, new item wouldn't appear until page refresh.
       await fetchItems();
@@ -69,7 +80,15 @@ function Dashboard() {
     }
 
     try {
-      await axios.delete(`http://localhost:5000/api/items/${id}`);
+      const token = localStorage.getItem("token");
+
+      await axios.delete(`http://localhost:5000/api/items/${id}`,
+        {
+          headers:{
+            Authorization:`Bearer ${token}`,
+          },
+        }
+      );
       // Fetch updated list from database
       await fetchItems();
       alert("Item deleted successfully");
@@ -80,21 +99,26 @@ function Dashboard() {
   };
 
   const updateItem = async () => {
-    if (!itemName || !category || !expiryDate || !reminderDateTime ||
-        !email) {
+    if (!itemName || !category || !expiryDate || !reminderDateTime || !email) {
       alert("Please fill all fields");
       return;
     }
 
     try {
-      await axios.put(`http://localhost:5000/api/items/${editingId}`, {
-        itemName,
-        category,
-        expiryDate,
-        reminderDateTime,
-        email,
-      });
-
+      const token = localStorage.getItem("token");
+      await axios.put(`http://localhost:5000/api/items/${editingId}`, 
+        {
+          itemName,
+          category,
+          expiryDate,
+          reminderDateTime,
+          email,
+        }, {
+          headers: {
+            Authorization:`Bearer ${token}`,
+          },
+        }
+      );
       alert("Item Updated Successfully");
 
       // Refresh table
@@ -208,7 +232,6 @@ function Dashboard() {
         Add New Items...
       </h2>
       <br />
-
       <h4>Product Name</h4>
       <input
         className="form-control"
@@ -219,7 +242,6 @@ function Dashboard() {
         required="true"
       />
       <br /> <br />
-
       <h4>Category 📦</h4>
       <select
         className="form-select"
@@ -232,7 +254,6 @@ function Dashboard() {
         <option value="Cosmetic">💄 Cosmetic</option>
       </select>
       <br /> <br />
-
       <h4>Set Expiry Date</h4>
       <input
         className="form-control"
@@ -249,17 +270,15 @@ function Dashboard() {
         onChange={(e) => setReminderDateTime(e.target.value)}
       />
       <br /> <br />
-
       <h4>Email</h4>
       <input
         type="email"
         placeholder="Enter Email"
         value={email}
-        onChange={(e)=>setEmail(e.target.value)}
+        onChange={(e) => setEmail(e.target.value)}
         className="form-control"
       />
-      <br/> <br/>
-
+      <br /> <br />
       <button
         className="btn btn-primary"
         onClick={editingId ? updateItem : addItem}
@@ -267,10 +286,8 @@ function Dashboard() {
         {editingId ? "Update Item" : "Add Item"}
       </button>
       <br /> <br />
-
       <hr />
       <br />
-
       <h3>Search Items</h3>
       <input
         className="form-control"
@@ -281,7 +298,6 @@ function Dashboard() {
       />
       <br />
       <br />
-      
       <h3>Filter by Category</h3>
       <select
         className="form-select"
@@ -326,11 +342,11 @@ function Dashboard() {
                 <td>{new Date(item.expiryDate).toLocaleDateString()}</td>
                 <td>{calculateDaysLeft(item.expiryDate)}</td>
                 <td>
-                    {item.notified
-                      ? "Alarm Notified"
-                      : new Date(item.reminderDateTime).toLocaleString("en-US", {
-                          hour12: true,
-                        })}
+                  {item.notified
+                    ? "Alarm Notified"
+                    : new Date(item.reminderDateTime).toLocaleString("en-US", {
+                        hour12: true,
+                      })}
                 </td>
                 <td>
                   {calculateDaysLeft(item.expiryDate) < 0

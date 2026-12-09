@@ -11,6 +11,8 @@ import Footer from "./components/Footer";
 import Dashboard from "./components/Dashboard";
 import Settings from "./components/Settings";
 
+import ProtectedRoute from "./components/ProtectedRoute";
+
 import { useLocation } from "react-router-dom";
 
 function App() {
@@ -18,8 +20,7 @@ function App() {
 
   const location = useLocation();
   const hideFooter =
-  location.pathname === "/dashboard" ||
-  location.pathname === "/settings";
+    location.pathname === "/dashboard" || location.pathname === "/settings";
 
   return (
     <>
@@ -32,18 +33,32 @@ function App() {
         <Route path="/contact" element={<Contact />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
-        <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/settings" element={<Settings />} />
+        <Route
+          path="/dashboard"
+          element={
+            <ProtectedRoute>
+              <Dashboard />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/settings"
+          element={
+            <ProtectedRoute>
+              <Settings />
+            </ProtectedRoute>
+          }
+        />
       </Routes>
-      
-      <br/>
-      <br/>
+
+      <br />
+      <br />
 
       {/* <Footer/> */}
       {!hideFooter && <Footer />}
 
       {/* {!isLoggedIn && <Footer />} */}
-      
     </>
   );
 }

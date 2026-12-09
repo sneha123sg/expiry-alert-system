@@ -2,7 +2,7 @@ const cron = require("node-cron");
 const Item = require("../models/Item");
 const transporter = require("../utils/mailer");
 
-cron.schedule("*/3 * * * *", async () => {
+cron.schedule("*/10 * * * *", async () => {
   console.log("Checking reminders...");
   try {
     const reminders = await Item.find({

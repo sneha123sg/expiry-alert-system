@@ -18,12 +18,19 @@ const itemSchema = new mongoose.Schema({
 
   reminderDateTime: {
     type: Date,
-    required:true,
+    required: true,
   },
 
   email: {
     type: String,
-    required:true,
+    required: true,
+  },
+
+  // Each product belongs to one user
+  userId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "User",
+    required: true,
   },
 
   notified: {
