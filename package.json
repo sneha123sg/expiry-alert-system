@@ -1,4 +1,24 @@
 {
+  "name": "expiry-alert-system-main",
+  "version": "1.0.0",
+  "description": "```bash\r git clone https://github.com/sneha123sg/expiry-alert-system.git\r ```",
+  "main": "index.js",
+  "devDependencies": {},
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sneha123sg/expiry-alert-system.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/sneha123sg/expiry-alert-system/issues"
+  },
+  "homepage": "https://github.com/sneha123sg/expiry-alert-system#readme",
   "dependencies": {
     "bcryptjs": "^3.0.3",
     "dotenv": "^17.4.2",

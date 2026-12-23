@@ -1,26 +1,21 @@
 const dotenv = require("dotenv").config();
+
 const express = require("express");
-
 const cron = require("node-cron");
-
-// const port = 5000;
 const mongoose = require("mongoose");
-
 const cors = require("cors");
+
 // const { Resend } = require("resend");
 
-const Item = require("./models/Item");
+// const Item = require("./models/Item");
 const itemRoutes = require("./routes/itemRoutes");
 const userRoutes = require("./routes/userRoutes");
 
 // const resend = new Resend(process.env.RESEND_API_KEY);
 
-require("./jobs/reminderJob");
-
 const app = express();
 app.use(express.json());
 
-// console.log(process.env.RESEND_API_KEY);
 const port = process.env.PORT || 5000;
 
 app.use(cors({
@@ -31,9 +26,24 @@ app.use(cors({
 
 
 mongoose
-  .connect("process.env.MONGO_URI")
-  .then(() => console.log("MongoDB Connected"))
-  .catch((err) => console.log(err));
+  .connect(process.env.MONGO_URI)
+  .then(() => {
+    console.log("MongoDB Connected");
+
+    require("./jobs/reminderJob");
+
+    app.listen(port, () => {
+      console.log(`Server running on port ${port}`);
+    });
+  })
+  .catch((err) => {
+    console.log("MongoDB connection error:", err);
+  });
+
+
+app.use("/api/items", itemRoutes);
+app.use("/api/users", userRoutes);
+
 
 // cron.schedule("0 8 * * *", async () => {
 //   const expiringItems = await Item.find({
@@ -50,8 +60,3 @@ mongoose
 //     await Item.updateOne({ _id: item._id }, { notified: true });
 //   }
 // });
-
-app.use("/api/items", itemRoutes);
-app.use("/api/users", userRoutes);
-
-app.listen(port, () => console.log(`Server running on port ${port}`));
