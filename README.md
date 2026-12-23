@@ -10,7 +10,8 @@ git clone https://github.com/sneha123sg/expiry-alert-system.git
 ```bash
 cd backend
 npm install
-node server.js
+# node server.js
+npm start
 ```
 
 ### Frontend Setup
